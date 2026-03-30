@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart AI Outfit Stylist</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #4facfe, #a18cd1);
+      color: white;
+    }
+
+    .container {
+      margin-top: 50px;
+      padding: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 10px;
+      border: none;
+      width: 200px;
+    }
+
+    button {
+      background-color: #6a5acd;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #483d8b;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+    #app {
+      display: none;
+    }
+
+    h1 {
+      text-shadow: 2px 2px 5px black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div class="container" id="login">
+    <div class="box">
+      <h1>🔐 Login</h1>
+
+      <input type="text" id="name" placeholder="Enter your name"><br>
+      <input type="text" id="phone" placeholder="Enter phone number"><br>
+
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="container" id="app">
+    <div class="box">
+      <h1>👗 Smart AI Outfit Stylist</h1>
+
+      <h3>Upload Shirt Image</h3>
+      <input type="file" id="shirt" accept="image/*"><br>
+
+      <h3>Upload Pants Image</h3>
+      <input type="file" id="pants" accept="image/*"><br><br>
+
+      <button onclick="checkMatch()">Check Outfit</button>
+
+      <h2 id="result"></h2>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+
+      if(name === "" || phone === "") {
+        alert("Please enter details!");
+      } else {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("app").style.display = "block";
+      }
+    }
+
+    function randomColor() {
+      let colors = ["red", "blue", "black", "white"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function checkMatch() {
+      let shirt = document.getElementById("shirt").files[0];
+      let pants = document.getElementById("pants").files[0];
+
+      if(!shirt || !pants) {
+        document.getElementById("result").innerHTML = "⚠️ Please upload both images!";
+        return;
+      }
+
+      let s = randomColor();
+      let p = randomColor();
+
+      if((s === "red" && p === "black") || (s === "blue" && p === "white")) {
+        document.getElementById("result").innerHTML =
+        "✨🔥 Perfect Match! You will look amazing! 😍👗";
+      } else {
+        document.getElementById("result").innerHTML =
+        "😅 Not the best match, try another outfit!";
+      }
+    }
+  </script>
+
+</body>
+</html>
